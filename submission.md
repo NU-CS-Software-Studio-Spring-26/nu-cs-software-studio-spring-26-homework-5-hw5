@@ -210,3 +210,40 @@ Acceptance criteria:
 - In the browser Network tab, the request `Accept` header includes `text/vnd.turbo-stream.html`.
 - In the browser Network tab, the response `Content-Type` is `text/vnd.turbo-stream.html`.
 - At least one automated test proves the toggle responds as a Turbo Stream.
+
+### Part 4 Implementation Plan
+
+Final plan from Plan Mode, with my edits:
+
+1. Migration + model attribute
+   - Generate a migration to add `high_priority:boolean` to todos.
+   - Edit the migration so the column uses `default: false, null: false`.
+   - Run `bin/rails db:migrate`.
+   - Commit the migration and generated `db/schema.rb`.
+   - Add a model test proving `high_priority` defaults to false.
+   - Do not add `high_priority` to `todo_params`, because the toggle should be the only way to change it.
+
+2. Route + controller action
+   - Add a member route under `resources :todos`: `patch :toggle_priority`.
+   - Add `toggle_priority` to the `before_action :set_todo` list.
+   - Add a `toggle_priority` action in `app/controllers/todos_controller.rb`.
+   - The action should flip `@todo.high_priority` and respond to both `format.turbo_stream` and `format.html`.
+   - Use `PATCH`, not `POST`, because this updates an existing todo.
+   - Do not disable CSRF or bypass Rails security behavior.
+
+3. Turbo Stream view + toggle button + test
+   - Add `app/views/todos/toggle_priority.turbo_stream.erb`.
+   - Use `turbo_stream.replace @todo` so only the todo row updates.
+   - Add a visible toggle button in `app/views/todos/_todo.html.erb`.
+   - Use `button_to`, not `link_to ..., method: :patch`, because `button_to` creates a real form that works cleanly with Turbo.
+   - Add a controller test that sends `Accept: text/vnd.turbo-stream.html`.
+   - Assert the response media type is `text/vnd.turbo-stream.html`.
+   - Assert the response body contains a `<turbo-stream>` replace action targeting the todo row.
+   - Run `bin/rails test test/controllers/todos_controller_test.rb` and then `bin/rails test`.
+
+Things I should reject from the AI:
+- A migration without `default: false, null: false`.
+- Adding `high_priority` to the normal todo form/strong params.
+- Using custom JavaScript, Stimulus, or `fetch()` for a feature Turbo can handle.
+- Using `link_to ..., method: :patch` instead of `button_to`.
+- A test that only checks success/redirect but does not prove the Turbo Stream MIME type.
