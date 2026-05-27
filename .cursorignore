@@ -1,0 +1,42 @@
+.env
+.env.*
+config/master.key
+config/credentials/*.key
+tmp/
+log/
+storage/
+node_modules/
+
+# Encrypted secrets
+config/credentials.yml.enc
+config/credentials/*.yml.enc
+
+# Deployment secrets/config
+.kamal/secrets
+config/deploy.yml
+config/deploy*.yml
+
+# Possible local credentials
+config/database.yml
+
+# Local databases
+db/*.sqlite3
+db/*.sqlite3-*
+
+# Build / asset output
+public/assets/
+app/assets/builds/
+.bundle/
+vendor/bundle/
+
+# Local caches & history
+.byebug_history
+.irb_history
+.rspec_status
+coverage/
+
+# Editor / OS noise
+.DS_Store
+.idea/
+.vscode/
+*.swp
