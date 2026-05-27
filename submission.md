@@ -87,3 +87,49 @@ My edits to the plan:
 - I narrowed the Agent Mode implementation to the smallest useful slice: only the model validation and model tests.
 - I postponed the controller tests because they are a second slice and not necessary for the small Agent Mode exercise.
 - I agreed with the plan that no migration is needed because the existing `description` column already exists.
+
+### Agent Mode
+
+Small slice chosen from the plan:
+
+Add only the model validation and model tests for blank/whitespace todo descriptions.
+
+Prompt used:
+
+> Implement only this small slice from the plan:
+>
+> Add an app-level validation so Todo requires a non-blank description, and add model tests for this behavior.
+>
+> Files you may touch:
+> - app/models/todo.rb
+> - test/models/todo_test.rb
+>
+> Do not edit controllers, routes, views, migrations, schema, fixtures, or any other files.
+>
+> Expected behavior:
+> - Todo.new(description: "").valid? should be false.
+> - Todo.new(description: "   ").valid? should be false.
+> - Todo.new(description: "buy milk").valid? should be true.
+> - The description errors should include "can't be blank".
+>
+> After editing, run:
+> bin/rails test test/models/todo_test.rb
+
+Commit:
+
+- `d09d168` — `Require todo descriptions`
+
+Test output:
+
+```text
+Running 3 tests in a single process (parallelization threshold is 50)
+Run options: --seed 30864
+
+# Running:
+
+...
+
+Finished in 0.013804s, 217.3283 runs/s, 507.0994 assertions/s.
+3 runs, 7 assertions, 0 failures, 0 errors, 0 skips
+
+```
