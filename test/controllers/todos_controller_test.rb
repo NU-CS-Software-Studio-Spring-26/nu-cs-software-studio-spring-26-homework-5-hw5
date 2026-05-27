@@ -45,4 +45,11 @@ class TodosControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to todos_url
   end
+
+  test "toggle_priority flips high_priority and redirects to todos_url" do
+    original = @todo.high_priority
+    patch toggle_priority_todo_url(@todo)
+    assert_redirected_to todos_url
+    assert_equal !original, @todo.reload.high_priority
+  end
 end
