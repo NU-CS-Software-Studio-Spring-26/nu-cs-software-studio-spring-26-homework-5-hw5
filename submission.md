@@ -65,3 +65,25 @@ Claude/Codex result:
 Verification:
 
 I opened the files myself with line numbers and confirmed the cited paths and line numbers are real. The only nuance is that the form has error-rendering code, but the current `Todo` model has no validations, so normal user input may not trigger that branch yet.
+
+### Plan Mode
+
+Prompt used:
+
+> I want to change the todo create behavior so that todos cannot be created with a blank description, and the existing form error-rendering path shows the validation error. Propose a plan as a numbered list of changes, including files to edit, new tests to add, and whether any migration is needed. Do not write code.
+
+Plan received:
+
+1. Add `validates :description, presence: true` to `app/models/todo.rb`.
+2. Do not add a migration because the `description` column already exists and this is an app-level validation change.
+3. Keep the existing controller, route, and form code because `TodosController#create` already re-renders `new` with status 422 when `@todo.save` fails.
+4. Keep the existing error UI in `app/views/todos/_form.html.erb` because it already displays `todo.errors`.
+5. Add model tests in `test/models/todo_test.rb` for blank, whitespace-only, and valid descriptions.
+6. Add controller tests in `test/controllers/todos_controller_test.rb` to confirm blank creates fail for HTML and JSON.
+7. Run `bin/rails test test/models/todo_test.rb`, `bin/rails test test/controllers/todos_controller_test.rb`, and then `bin/rails test`.
+
+My edits to the plan:
+
+- I narrowed the Agent Mode implementation to the smallest useful slice: only the model validation and model tests.
+- I postponed the controller tests because they are a second slice and not necessary for the small Agent Mode exercise.
+- I agreed with the plan that no migration is needed because the existing `description` column already exists.
