@@ -1,0 +1,17 @@
+---
+description: Rails 8 conventions for the sample todo app
+alwaysApply: true
+---
+
+# Rails conventions
+
+- Follow the existing Rails 8 structure and keep changes scoped to the todo app.
+- Prefer built-in Rails and Hotwire/Turbo patterns over custom JavaScript.
+- Use RESTful routes where possible; add custom member/collection routes only when the behavior is not covered by standard CRUD.
+- Keep controller actions small and use private helper methods such as `set_todo` and `todo_params`.
+- Use strong parameters with the existing Rails 8 `params.expect(...)` style.
+- Use `bin/rails generate` for migrations and boilerplate instead of hand-writing generated structure from scratch.
+- Keep migrations reversible and do not edit `db/schema.rb` manually.
+- Keep views organized under `app/views/todos/` and extract repeated markup into partials.
+- Preserve existing HTML and JSON response behavior unless a task explicitly requires changing it.
+- Do not import models, migrations, or unrelated patterns from other projects.

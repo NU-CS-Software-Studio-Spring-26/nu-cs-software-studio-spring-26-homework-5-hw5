@@ -1,0 +1,15 @@
+---
+description: Security rules for the sample todo app
+alwaysApply: true
+---
+
+# Security rules
+
+- Never write, log, print, echo, or expose secrets, API keys, tokens, passwords, production credentials, or contents of ignored files.
+- Never use `eval`, `instance_eval`, `class_eval`, or similar dynamic execution on user input.
+- Never use `html_safe` or `raw` on untrusted user input.
+- Use Active Record query methods or parameterized SQL; never string-interpolate user input into SQL.
+- Do not disable CSRF protection or bypass Rails authenticity token checks.
+- Do not bypass strong parameters or mass assignment protections.
+- Do not disable or weaken authentication/session checks if Devise or another auth system is added later.
+- Treat file uploads, params, and request headers as untrusted input.
