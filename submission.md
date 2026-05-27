@@ -133,3 +133,21 @@ Finished in 0.013804s, 217.3283 runs/s, 507.0994 assertions/s.
 3 runs, 7 assertions, 0 failures, 0 errors, 0 skips
 
 ```
+
+### Bad → Good Prompt Rewrite
+
+Bad prompt:
+
+> fix the bug in todos
+
+Good prompt:
+
+> Context: The relevant files are `app/models/todo.rb`, `test/models/todo_test.rb`, `app/controllers/todos_controller.rb`, and `app/views/todos/_form.html.erb`. The todo form already has an error-rendering block, and `TodosController#create` already re-renders `new` with status 422 when `@todo.save` fails.
+>
+> Task: Add an app-level validation so a todo cannot be created with a blank or whitespace-only description.
+>
+> Expected vs. actual: Expected behavior is that submitting a blank description should fail validation and show an error message like "Description can't be blank." Actual behavior is that the `Todo` model currently has no validations, so blank todos can be saved and the form's error-rendering path is not normally triggered.
+>
+> Constraints: Only touch `app/models/todo.rb` and model tests unless absolutely necessary. Do not add gems, do not edit `db/schema.rb` manually, do not add a migration for this small app-level validation, and follow the existing Rails/Minitest style.
+>
+> Done when: `Todo.new(description: "").valid?` is false, `Todo.new(description: "   ").valid?` is false, `Todo.new(description: "buy milk").valid?` is true, the description error includes "can't be blank", and `bin/rails test test/models/todo_test.rb` passes.
