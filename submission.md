@@ -2,11 +2,11 @@
 
 ## Repository / Branch
 
-- GitHub Classroom repository / hw5 branch: TODO: paste repo branch URL here
+- GitHub Classroom repository / hw5 branch: https://github.com/NU-CS-Software-Studio-Spring-26/homework-5-iane884/tree/hw5
 
 ## Part 1: Setup
 
-- `.cursorignore`: TODO: paste GitHub link to `.cursorignore` here
+- `.cursorignore`: https://github.com/NU-CS-Software-Studio-Spring-26/homework-5-iane884/blob/hw5/.cursorignore
 
 Additional `.cursorignore` entries I added after AI investigation:
 - Encrypted credentials: `config/credentials.yml.enc`, `config/credentials/*.yml.enc`
@@ -18,9 +18,9 @@ Additional `.cursorignore` entries I added after AI investigation:
 
 ## Part 2: Teach the AI Assistant the Codebase
 
-- `AGENTS.md`: TODO: paste GitHub link to `AGENTS.md` here
-- `.cursor/rules/rails-conventions.mdc`: TODO: paste GitHub link to `.cursor/rules/rails-conventions.mdc` here
-- `.cursor/rules/security.mdc`: TODO: paste GitHub link to `.cursor/rules/security.mdc` here
+- `AGENTS.md`: https://github.com/NU-CS-Software-Studio-Spring-26/homework-5-iane884/blob/hw5/AGENTS.md
+- `.cursor/rules/rails-conventions.mdc`: https://github.com/NU-CS-Software-Studio-Spring-26/homework-5-iane884/blob/hw5/.cursor/rules/rails-conventions.mdc
+- `.cursor/rules/security.mdc`: https://github.com/NU-CS-Software-Studio-Spring-26/homework-5-iane884/blob/hw5/.cursor/rules/security.mdc
 
 ### Smoke Test
 
@@ -266,3 +266,8 @@ Browser DevTools verification:
 - Response `Content-Type` was `text/vnd.turbo-stream.html; charset=utf-8`
 - The page stayed on `/todos` and updated the todo without a full document reload.
 - DevTools showed `POST` because Rails form method spoofing sends a normal form request, but the Rails route/action is still the intended `PATCH` toggle route.
+
+
+## Pull Request
+
+- Part 4 PR: https://github.com/NU-CS-Software-Studio-Spring-26/nu-cs-software-studio-spring-26-homework-5-hw5/pull/13
