@@ -151,3 +151,44 @@ Good prompt:
 > Constraints: Only touch `app/models/todo.rb` and model tests unless absolutely necessary. Do not add gems, do not edit `db/schema.rb` manually, do not add a migration for this small app-level validation, and follow the existing Rails/Minitest style.
 >
 > Done when: `Todo.new(description: "").valid?` is false, `Todo.new(description: "   ").valid?` is false, `Todo.new(description: "buy milk").valid?` is true, the description error includes "can't be blank", and `bin/rails test test/models/todo_test.rb` passes.
+
+## Part 4: Turbo Streams Discovery
+
+### My explanation of Turbo Streams
+
+A Turbo Stream is a Rails/Hotwire response that sends a small HTML fragment wrapped in `<turbo-stream>` tags instead of sending back a full page. A normal HTML response has MIME type `text/html` and usually causes a navigation, redirect, or full page render. A Turbo Stream response has MIME type `text/vnd.turbo-stream.html` and lets Turbo patch a specific part of the current page without reloading everything.
+
+In a controller, the usual Rails pattern is to use `respond_to` with a `format.turbo_stream` branch. For example, an action like `toggle_priority` could include `format.turbo_stream`, which would render a matching template named `app/views/todos/toggle_priority.turbo_stream.erb`.
+
+The seven Turbo Stream actions are:
+- `append`: add content to the end of a target, like adding a new todo to the bottom of the list.
+- `prepend`: add content to the beginning of a target, like putting the newest todo at the top.
+- `replace`: replace the entire target element, like swapping out the whole todo row after an update.
+- `update`: replace only the target element's inner content, like changing just a todo description.
+- `remove`: remove a target element, like deleting a todo row from the page.
+- `before`: insert content before a target, like adding a divider before a todo.
+- `after`: insert content after a target, like adding a subtask row after a todo.
+
+One important distinction I learned is that `replace` swaps the target element itself, while `update` only changes the target's children.
+
+### Existing Turbo Streams in this app
+
+Prompt used:
+
+> Are there any existing Turbo Streams responses in this project? Cite files and line numbers, or say "none" explicitly. Do not edit files.
+
+Result:
+
+Claude found none. There are no `format.turbo_stream` branches, no `render turbo_stream:` calls, no `turbo_stream.*` helpers in views, and no `*.turbo_stream.erb` templates under `app/`.
+
+### Where the high-priority Turbo Stream would go
+
+Prompt used:
+
+> Where would I add format.turbo_stream for a Todo#toggle_priority action, and where would the matching .turbo_stream.erb view live? Cite the directories/files in this repo. Do not edit files.
+
+Result:
+
+The controller action should be added in `app/controllers/todos_controller.rb`, and `:toggle_priority` should be included in the `before_action :set_todo` list because it operates on one todo. The matching Turbo Stream template should live at `app/views/todos/toggle_priority.turbo_stream.erb`.
+
+The route should be a member route under `resources :todos`, something like `patch :toggle_priority`, because the action updates one specific todo.
