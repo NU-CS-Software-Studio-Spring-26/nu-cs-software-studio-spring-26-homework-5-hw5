@@ -17,4 +17,9 @@ class TodoTest < ActiveSupport::TestCase
     todo = Todo.new(description: "buy milk")
     assert todo.valid?
   end
+
+  test "high_priority defaults to false" do
+    todo = Todo.create!(description: "buy milk")
+    assert_equal false, todo.high_priority
+  end
 end
