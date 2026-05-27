@@ -52,4 +52,14 @@ class TodosControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to todos_url
     assert_equal !original, @todo.reload.high_priority
   end
+
+  test "toggle_priority responds with a turbo stream when requested" do
+    patch toggle_priority_todo_url(@todo),
+          headers: { "Accept" => "text/vnd.turbo-stream.html" }
+
+    assert_response :success
+    assert_equal "text/vnd.turbo-stream.html", response.media_type
+    assert_match(/<turbo-stream\b[^>]*action="replace"/, @response.body)
+    assert_match(/target="#{ActionView::RecordIdentifier.dom_id(@todo)}"/, @response.body)
+  end
 end

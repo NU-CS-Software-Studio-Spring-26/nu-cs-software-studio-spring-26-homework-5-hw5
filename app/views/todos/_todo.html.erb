@@ -4,4 +4,12 @@
     <%= todo.description %>
   </p>
 
+  <p>
+    <strong>Priority:</strong>
+    <%= todo.high_priority? ? "HIGH" : "normal" %>
+  </p>
+
+  <%= button_to (todo.high_priority? ? "Unmark high priority" : "Mark high priority"),
+                toggle_priority_todo_path(todo),
+                method: :patch %>
 </div>
