@@ -247,3 +247,22 @@ Things I should reject from the AI:
 - Using custom JavaScript, Stimulus, or `fetch()` for a feature Turbo can handle.
 - Using `link_to ..., method: :patch` instead of `button_to`.
 - A test that only checks success/redirect but does not prove the Turbo Stream MIME type.
+
+### Part 4 Tests and Browser Verification
+
+Automated tests:
+
+- `bin/rails test test/controllers/todos_controller_test.rb`
+  - 9 runs, 19 assertions, 0 failures, 0 errors, 0 skips
+- `bin/rails test`
+  - 13 runs, 27 assertions, 0 failures, 0 errors, 0 skips
+
+Browser DevTools verification:
+
+- Page tested: `http://localhost:3000/todos`
+- Request URL: `http://localhost:3000/todos/1/toggle_priority`
+- Status: `200 OK`
+- Request `Accept` header included `text/vnd.turbo-stream.html`
+- Response `Content-Type` was `text/vnd.turbo-stream.html; charset=utf-8`
+- The page stayed on `/todos` and updated the todo without a full document reload.
+- DevTools showed `POST` because Rails form method spoofing sends a normal form request, but the Rails route/action is still the intended `PATCH` toggle route.
