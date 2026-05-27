@@ -192,3 +192,21 @@ Result:
 The controller action should be added in `app/controllers/todos_controller.rb`, and `:toggle_priority` should be included in the `before_action :set_todo` list because it operates on one todo. The matching Turbo Stream template should live at `app/views/todos/toggle_priority.turbo_stream.erb`.
 
 The route should be a member route under `resources :todos`, something like `patch :toggle_priority`, because the action updates one specific todo.
+
+### Part 4 Acceptance Criteria
+
+Story:
+
+As a todo app user, I want to mark a todo as high priority without reloading the page so that I can quickly organize my most important tasks.
+
+Acceptance criteria:
+
+- Each todo has a `high_priority` boolean attribute.
+- On the todos index page, each todo row shows a visible priority toggle.
+- The toggle clearly shows the current priority state, such as a filled/empty star, flag, or text button.
+- Clicking the toggle flips the todo's priority state.
+- The toggle request responds with a Turbo Stream response, not a full HTML page reload.
+- The Turbo Stream updates only the relevant todo row or priority toggle, not the whole page.
+- In the browser Network tab, the request `Accept` header includes `text/vnd.turbo-stream.html`.
+- In the browser Network tab, the response `Content-Type` is `text/vnd.turbo-stream.html`.
+- At least one automated test proves the toggle responds as a Turbo Stream.
