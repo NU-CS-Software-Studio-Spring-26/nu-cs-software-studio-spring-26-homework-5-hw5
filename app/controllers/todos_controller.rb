@@ -1,5 +1,5 @@
 class TodosController < ApplicationController
-  before_action :set_todo, only: %i[ show edit update destroy ]
+  before_action :set_todo, only: [:show, :edit, :update, :destroy, :toggle_priority, :snooze]
 
   # GET /todos or /todos.json
   def index
@@ -57,12 +57,44 @@ class TodosController < ApplicationController
     end
   end
 
+  def toggle_priority
+    @todo.toggle_priority!
+  
+    respond_to do |format|
+      format.turbo_stream do
+        # Using dom_id(@todo) guarantees it generates "todo_42" to match the frontend element exactly
+        render turbo_stream: turbo_stream.replace(
+          view_context.dom_id(@todo),
+          partial: "todos/todo",
+          locals: { todo: @todo }
+        )
+      end
+      format.html { redirect_to todos_path }
+    end
+  end
+  
+  def snooze
+    @todo.snooze!
+  
+    respond_to do |format|
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.replace(
+          view_context.dom_id(@todo),
+          partial: "todos/todo",
+          locals: { todo: @todo }
+        )
+      end
+      format.html { redirect_to todos_path }
+    end
+  end
   def hello
     respond_to do |format|
       format.html { render :hello }
       format.json { render json: "hello world!" }
     end
   end
+
+
 
   private
     # Use callbacks to share common setup or constraints between actions.
